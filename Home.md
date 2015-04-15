@@ -6,7 +6,7 @@ This tutorial will show you how to:
 
 ``# 2. Use VirtualBox with Ubuntu 14.04 with BBB
 
-``# 3. Install Cross-Compiler for Eclipse
+``# 3. Install toolchain and Cross-Compiler for Eclipse
 
 ``# 4. Program Hello World
 
@@ -46,8 +46,22 @@ Add yourself to the usergroup vboxsf or vboxuser by:
 sudo usermod -a -G vboxusers $USER
 
 Now you should be able to use BBB on your virtual machine!
+ssh root@192.168.7.2
 
-``# 3. Install Cross-Compiler for Eclipse
+``# 3. Install Toolchain and Cross-Compiler for Eclipse
+
+Make sure to have a proper toolchain for your BBB.
+
+Install your toolchain:
+$ sudo apt-get install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
+
+Note: Use hard-float due to the internal FPU besides the CPU.
+
+You may also need:
+binutils-arm-linux-gnueabi or binutils-arm-linux-gnueabihf
+
+Install eclipse:
+sudo apt-get install eclipse eclipse-cdt
 
 
 
