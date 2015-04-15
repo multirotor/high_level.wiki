@@ -2,13 +2,13 @@
 
 This tutorial will show you how to:
 
-``# 1. Talk to BBB through USB in Windows 7
+**1. Talk to BBB through USB in Windows 7**
 
-``# 2. Use VirtualBox with Ubuntu 14.04 with BBB
+**2. Use VirtualBox with Ubuntu 14.04 with BBB**
 
-``# 3. Install toolchain and Cross-Compiler for Eclipse
+**3. Install toolchain and Cross-Compiler for Eclipse**
 
-``# 4. Program Hello World
+**4. Workarounds**
 
 ## 1. Talk to BBB through USB in Windows 7
 
@@ -35,6 +35,7 @@ http://www.wikihow.com/Install-Ubuntu-on-VirtualBox
 After it is up and running, make sure to install the guest addition by:
 Selecting Devices -> Install Guest Additions
 or: sudo apt-get install virtualbox-guest-dkms virtualbox-guest-utils virtualbox-guest-x11
+(This will also help you to resize the virtual box window.)
 
 And extension-pack from:
 https://www.virtualbox.org/wiki/Downloads
@@ -48,24 +49,53 @@ sudo usermod -a -G vboxusers $USER
 Now you should be able to use BBB on your virtual machine!
 ssh root@192.168.7.2
 
+Use a ethernet cable if you can't get internet trough your BBB -> VB -> PC!!!
+
 ``# 3. Install Toolchain and Cross-Compiler for Eclipse
 
-Make sure to have a proper toolchain for your BBB.
+Make sure you have g++ installed on BBB.
+It should be enough with g++ and gcc latest versions.
 
-Install your toolchain:
+Install your toolchain in Ubuntu:
 $ sudo apt-get install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
 
-Note: Use hard-float due to the internal FPU besides the CPU.
+Note: Use hard-float due to existing FPU on BBB.
 
-You may also need:
-binutils-arm-linux-gnueabi or binutils-arm-linux-gnueabihf
+To install Eclipse CDT to cross-compile i suggest you follow the video:
+https://www.youtube.com/watch?v=vFv_-ykLppo
 
-Install eclipse:
-sudo apt-get install eclipse eclipse-cdt
+It will guide you all the way from setting up Eclipse, open a SSH
+from it, compiling your program locally and copy over the executable to target.
+This works pretty neat.
 
+``# 4. Workarounds
 
+- I didn't got the USB working at first on my VB, I tried all the possible ways, 
+and finally I found that I had to delete a specific REGISTER_KEY in Windows
+that seemed to block my connection, see:
+https://forums.virtualbox.org/viewtopic.php?f=6&t=39104
 
+- Update to todays date:
+ntpdate -b -s -u pool.ntp.org  / confirm by uname -a
 
+- Unmount USB from media/usb
+If VB claims it's already mounted when you plug it.
 
+- Turn on/off your LEDS by:
+echo 1 > /sys/class/leds/beaglebone::usr3/brightness
+echo 0 > /sys/class/leds/beaglebone::usr3/brightness
+And more interesting things under "sys/.."
 
-Guest addition by using 
+- Place boot scripts in
+etc/init.d/rc.local
+
+- To share internet connections in Linux
+sudo su
+# where wlan0 is internet facing interface, eth5 is the BeagleBone USB connection
+ifconfig eth5 192.168.7.1
+iptables --table nat --append POSTROUTING --out-interface wlan0 -j MASQUERADE
+iptables --append FORWARD --in-interface eth5 -j ACCEPT
+echo 1 > /proc/sys/net/ipv4/ip_forward
+
+- To flash your BBB
+http://elinux.org/Beagleboard:BeagleBoneBlack_Debian#Flashing_eMMC
