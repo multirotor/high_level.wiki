@@ -14,7 +14,7 @@ This tutorial will show you how to:
 
 Connect your BBB to USB. The BBB have a static ip-adress of:
 192.168.7.2 Port:22 (default)
-You should be able to "ssh" into it using Putty, download it from:
+You should be able to "ssh" into it using Putty (for example)
 
 Log in as root and hit enter for blank password. Type following:
 route add default gw 192.168.7.1
@@ -43,6 +43,12 @@ https://www.virtualbox.org/wiki/Downloads
 Use filter for your BBB on USB to use it in VB, from VB main page:
 Settings -> USB -> Add filter (choose your BBB)
 
+If you can't see any USB devices, find corr. USB/COM connection in device manager
+and create a new filter with following information (it's enough).
+Supply-ID
+Product
+Version
+
 Add yourself to the usergroup vboxsf or vboxuser by:
 sudo usermod -a -G vboxusers $USER
 
@@ -51,7 +57,7 @@ ssh root@192.168.7.2
 
 Use a ethernet cable if you can't get internet trough your BBB -> VB -> PC!!!
 
-``# 3. Install Toolchain and Cross-Compiler for Eclipse
+# 3. Install Toolchain and Cross-Compiler for Eclipse
 
 Make sure you have g++ installed on BBB.
 It should be enough with g++ and gcc latest versions.
@@ -68,7 +74,7 @@ It will guide you all the way from setting up Eclipse, open a SSH
 from it, compiling your program locally and copy over the executable to target.
 This works pretty neat.
 
-``# 4. Workarounds
+# 4. Workarounds
 
 - I didn't got the USB working at first on my VB, I tried all the possible ways, 
 and finally I found that I had to delete a specific REGISTER_KEY in Windows
