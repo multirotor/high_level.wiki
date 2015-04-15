@@ -57,7 +57,7 @@ ssh root@192.168.7.2
 
 Use a ethernet cable if you can't get internet trough your BBB -> VB -> PC!!!
 
-# 3. Install Toolchain and Cross-Compiler for Eclipse
+## 3. Install Toolchain and Cross-Compiler for Eclipse
 
 Make sure you have g++ installed on BBB.
 It should be enough with g++ and gcc latest versions.
@@ -74,7 +74,7 @@ It will guide you all the way from setting up Eclipse, open a SSH
 from it, compiling your program locally and copy over the executable to target.
 This works pretty neat.
 
-# 4. Workarounds
+## 4. Workarounds
 
 - I didn't got the USB working at first on my VB, I tried all the possible ways, 
 and finally I found that I had to delete a specific REGISTER_KEY in Windows
@@ -97,7 +97,7 @@ etc/init.d/rc.local
 
 - To share internet connections in Linux
 sudo su
-# where wlan0 is internet facing interface, eth5 is the BeagleBone USB connection
+// where wlan0 is internet facing interface, eth5 is the BeagleBone USB connection
 ifconfig eth5 192.168.7.1
 iptables --table nat --append POSTROUTING --out-interface wlan0 -j MASQUERADE
 iptables --append FORWARD --in-interface eth5 -j ACCEPT
